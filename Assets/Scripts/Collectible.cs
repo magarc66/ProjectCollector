@@ -46,6 +46,14 @@ public class Collectible : MonoBehaviour
 
         scoreManager.AddPoints(pointValue);
 
+        AudioManager audioManager = FindAnyObjectByType<AudioManager>();
+
+        if (audioManager != null)
+        {
+            audioManager.PlayPickupSound();
+            
+        }
+
         Debug.Log("Collected item! Points earned: " + pointValue);
 
         Destroy(gameObject);

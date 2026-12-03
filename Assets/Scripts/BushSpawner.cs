@@ -4,7 +4,7 @@ public class BushSpawner : MonoBehaviour
 {
     public GameObject[] bushPrefabs;
 
-    public float spawnInterval = 3f;
+    public float spawnInterval = 3.5f;
 
     public float spawnX = 10f;
     public float spawnY = -3.65f;

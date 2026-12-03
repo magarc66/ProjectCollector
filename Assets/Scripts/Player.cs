@@ -7,6 +7,7 @@ public class Player : MonoBehaviour
     
     private Rigidbody2D rb;
     private Animator animator;
+    private AudioSource audioSource;
 
     private bool isGrounded = true;
 
@@ -19,6 +20,8 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
 
         animator.SetBool("IsGrounded", true);
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -37,6 +40,11 @@ public class Player : MonoBehaviour
         isGrounded = false;
 
         animator.SetBool("IsGrounded", false);
+
+        if (audioSource != null)
+        {
+            audioSource.PlayOneShot(audioSource.clip);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D collision)

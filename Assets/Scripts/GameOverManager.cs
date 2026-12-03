@@ -11,6 +11,8 @@ public class GameOverManager : MonoBehaviour
     public TMP_Text finalScoreText;
     public TMP_Text finalHighScoreText;
 
+    public AudioSource backgroundMusic;
+
     private bool gameOverShown = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -44,6 +46,11 @@ public class GameOverManager : MonoBehaviour
     void ShowGameOver()
     {
         gameOverShown = true;
+
+        if (backgroundMusic != null)
+        {
+            backgroundMusic.Stop();
+        }
 
         finalScoreText.text = "SCORE: " + scoreManager.CurrentScore.ToString("D6");
 
