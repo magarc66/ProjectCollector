@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 using TMPro;
 
 public class GameOverManager : MonoBehaviour
@@ -10,6 +11,7 @@ public class GameOverManager : MonoBehaviour
     public GameObject gameOverPanel;
     public TMP_Text finalScoreText;
     public TMP_Text finalHighScoreText;
+    public GameObject restartButton;
 
     public AudioSource backgroundMusic;
 
@@ -58,6 +60,12 @@ public class GameOverManager : MonoBehaviour
 
         gameOverPanel.SetActive(true);
 
+        if (EventSystem.current != null && restartButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(restartButton);
+            
+        }
+
         Time.timeScale = 0f;
 
         Debug.Log("Game Over screen displayed!");
@@ -70,6 +78,13 @@ public class GameOverManager : MonoBehaviour
 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         
+    }
+
+    public void ReturnToTitleScreen()
+    {
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene("TitleScreen");
     }
 
 }
